@@ -1,0 +1,103 @@
+---
+import Layout from "../layouts/Layout.astro";
+import { SITE } from "../config";
+
+const heroTagline = "自費購入の実体験だけを、まじめに集める美容口コミ。";
+
+const categories = [
+  { name: "スキンケア", href: "/categories/skincare/", desc: "化粧水・美容液・クリームの体験談", emoji: "🧴" },
+  { name: "メイク", href: "/categories/makeup/", desc: "ベース・ポイントメイクの自費レビュー", emoji: "💄" },
+  { name: "ヘアケア", href: "/categories/haircare/", desc: "シャンプー・トリートメント・スタイリング", emoji: "💆" },
+  { name: "脱毛", href: "/categories/hair-removal/", desc: "サロン・医療脱毛の通った人の本音", emoji: "✨" },
+  { name: "美容医療", href: "/categories/cosmetic-medicine/", desc: "美容皮膚科・整形の経験談（YMYL 配慮）", emoji: "🏥" },
+  { name: "ネイル・サロン", href: "/categories/nail-salon/", desc: "ネイル・まつ毛・痩身などサロン体験", emoji: "💅" },
+];
+
+const principles = [
+  {
+    title: "自費購入が基本",
+    body: "提供品・PR 案件は disclosure を必ず明示。広告だけのレビューを混ぜないのが約束です。",
+  },
+  {
+    title: "薬機法・ステマ規制に配慮",
+    body: "効能の断定表現は投稿時にチェック。すべての投稿に PR/自費の開示ラベルが付きます。",
+  },
+  {
+    title: "投稿前モデレーション",
+    body: "誹謗中傷・個人情報・誇大表現を運営が確認してから公開。荒らされない口コミを目指します。",
+  },
+];
+---
+
+<Layout>
+  <section class="rounded-2xl bg-gradient-to-br from-pink-100 via-rose-50 to-white p-8 shadow-sm sm:p-12">
+    <p class="text-xs font-bold tracking-widest text-[var(--color-brand-600)] uppercase">Phase 1 構築中 · 2026 開設</p>
+    <h1 class="mt-3 text-3xl leading-tight font-bold text-stone-900 sm:text-4xl">
+      {heroTagline}
+    </h1>
+    <p class="mt-4 max-w-2xl text-base leading-7 text-stone-700 sm:text-lg">
+      {SITE.name} は、化粧品・スキンケア・サロン・美容医療を、実際に自分で買って・通って・受けた人の口コミだけで構成する UGC プラットフォームです。
+      提供品・広告と自費購入をはっきり区別し、薬機法とステマ規制を踏まえた運営で「読んで損しない」体験談を集めます。
+    </p>
+    <div class="mt-6 flex flex-wrap gap-3">
+      <a
+        href="/submit/"
+        class="inline-flex items-center rounded-lg bg-[var(--color-brand-600)] px-5 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-[var(--color-brand-700)]"
+      >
+        口コミを投稿する（準備中）
+      </a>
+      <a
+        href="/about/"
+        class="inline-flex items-center rounded-lg border border-stone-300 bg-white px-5 py-2.5 text-sm font-semibold text-stone-700 transition hover:border-[var(--color-brand-600)] hover:text-[var(--color-brand-600)]"
+      >
+        運営方針を読む
+      </a>
+    </div>
+  </section>
+
+  <section class="mt-14">
+    <h2 class="text-xl font-bold tracking-tight text-stone-900 sm:text-2xl">カテゴリ</h2>
+    <p class="mt-1 text-sm text-stone-600">Phase 1 では下記カテゴリ構造の枠だけを公開しています。記事・口コミは順次追加予定です。</p>
+    <ul class="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+      {
+        categories.map(cat => (
+          <li>
+            <a
+              href={cat.href}
+              class="block h-full rounded-xl border border-stone-200 bg-white p-5 transition hover:border-[var(--color-brand-500)] hover:shadow-sm"
+            >
+              <div class="flex items-center gap-2">
+                <span class="text-2xl" aria-hidden="true">{cat.emoji}</span>
+                <span class="text-base font-semibold text-stone-900">{cat.name}</span>
+              </div>
+              <p class="mt-2 text-sm leading-6 text-stone-600">{cat.desc}</p>
+              <p class="mt-3 text-xs text-stone-400">準備中</p>
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </section>
+
+  <section class="mt-14 rounded-xl border border-stone-200 bg-white p-6 sm:p-8">
+    <h2 class="text-xl font-bold tracking-tight text-stone-900 sm:text-2xl">運営の 3 つの約束</h2>
+    <ul class="mt-6 grid gap-6 sm:grid-cols-3">
+      {
+        principles.map(p => (
+          <li>
+            <p class="text-sm font-bold text-[var(--color-brand-600)]">{p.title}</p>
+            <p class="mt-2 text-sm leading-6 text-stone-700">{p.body}</p>
+          </li>
+        ))
+      }
+    </ul>
+  </section>
+
+  <section class="mt-14 rounded-xl border border-amber-300 bg-amber-50 p-5 text-sm leading-7 text-amber-900">
+    <p class="font-semibold">Phase 1 のお知らせ</p>
+    <p class="mt-1">
+      現在サイトは基盤構築フェーズです。投稿フォーム・口コミ一覧・カテゴリ別ページは順次公開します。
+      準備状況は <a href="/about/" class="underline">運営者情報</a> をご覧ください。
+    </p>
+  </section>
+</Layout>

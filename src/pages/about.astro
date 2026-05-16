@@ -1,0 +1,68 @@
+---
+import Layout from "../layouts/Layout.astro";
+import { SITE } from "../config";
+---
+
+<Layout title="運営者情報" description={`${SITE.name} の運営者情報・特定商取引法に基づく表記。`}>
+  <article class="prose-jp">
+    <h1 class="text-3xl font-bold tracking-tight text-stone-900">運営者情報</h1>
+    <p class="mt-2 text-sm text-stone-500">最終更新：2026-05-16</p>
+
+    <h2>運営主体</h2>
+    <table class="mt-4 w-full border-collapse text-sm">
+      <tbody>
+        <tr class="border-b border-stone-200">
+          <th class="w-40 bg-stone-50 px-4 py-3 text-left font-semibold text-stone-700">サイト名</th>
+          <td class="px-4 py-3 text-stone-800">{SITE.name}（{SITE.domain}）</td>
+        </tr>
+        <tr class="border-b border-stone-200">
+          <th class="bg-stone-50 px-4 py-3 text-left font-semibold text-stone-700">運営者</th>
+          <td class="px-4 py-3 text-stone-800">{SITE.author}</td>
+        </tr>
+        <tr class="border-b border-stone-200">
+          <th class="bg-stone-50 px-4 py-3 text-left font-semibold text-stone-700">所在地</th>
+          <td class="px-4 py-3 text-stone-800">請求があった場合に遅滞なく開示します（特定商取引法上の住所開示請求対応）。</td>
+        </tr>
+        <tr class="border-b border-stone-200">
+          <th class="bg-stone-50 px-4 py-3 text-left font-semibold text-stone-700">連絡先</th>
+          <td class="px-4 py-3 text-stone-800"><a href="/contact/">お問い合わせフォーム</a></td>
+        </tr>
+        <tr class="border-b border-stone-200">
+          <th class="bg-stone-50 px-4 py-3 text-left font-semibold text-stone-700">事業内容</th>
+          <td class="px-4 py-3 text-stone-800">美容関連商品・サービスに関する口コミ投稿・編集記事の提供。アフィリエイト広告収入による運営。</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h2>サイトの目的</h2>
+    <p>
+      {SITE.name} は、化粧品・スキンケア・ヘアケア・サロン・美容医療に関する「自費購入の実体験」を中心に集める UGC プラットフォームです。
+      提供品やタイアップ案件のみで構成されたレビューを意図的に避け、利益相反開示を徹底した運用を行います。
+    </p>
+
+    <h2>編集ポリシー</h2>
+    <ul>
+      <li>すべての投稿に <strong>自費購入 / 提供品 / PR / アフィリエイト関係</strong> の開示ラベルを必須付与します。</li>
+      <li>薬機法に抵触する効能の断定表現（「シミが消える」「絶対に治る」など）は、運営が投稿時に検出・修正依頼を行います。</li>
+      <li>個人を特定できる情報・誹謗中傷・誇大表現は、投稿前モデレーションで非公開化します。</li>
+      <li>美容医療領域（YMYL）は、必要に応じて医師監修の導入を検討します。</li>
+    </ul>
+
+    <h2>Phase 1 の公開範囲</h2>
+    <p>
+      2026-05-16 時点では、ドメイン取得・サイト雛形・法令対応ページの整備フェーズです。
+      投稿フォーム、口コミ一覧、カテゴリ別ページ、編集記事は Phase 2 以降で順次公開します。
+    </p>
+
+    <h2>外部広告・アフィリエイト</h2>
+    <p>
+      本サイトでは、A8.net・もしもアフィリエイト・バリューコマースなどの ASP を通じた広告リンクを掲載予定です。
+      詳細は <a href="/pr-disclosure/">広告・PR 表示</a> をご覧ください。
+    </p>
+
+    <h2>個人情報の取り扱い</h2>
+    <p>
+      投稿者・お問い合わせ送信者から取得した情報の取り扱いは <a href="/privacy/">プライバシーポリシー</a> に定めます。
+    </p>
+  </article>
+</Layout>
