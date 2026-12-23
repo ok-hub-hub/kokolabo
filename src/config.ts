@@ -7,7 +7,6 @@ export const SITE = {
   domain: "kokolabo.jp",
   siteCode: "kokolabo",
   author: "AI Maker Lab",
-  ownerName: "岡田 廉士",
   email: "contact@kokolabo.jp",
   launchedYear: 2026,
 } as const;
